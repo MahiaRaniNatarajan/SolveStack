@@ -1,0 +1,432 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+ 
+/* =====================================================================
+   Theme tokens — Light + Dark
+   The semantic component classes below (.card, .input, .btn-*, etc.)
+   reference these tokens, so toggling .dark on <html> instantly
+   reskins the entire app.
+   ===================================================================== */
+:root {
+  --surface: 0 0% 100%;            /* card / panel bg */
+  --surface-subtle: 220 25% 98%;   /* page bg */
+  --surface-raised: 0 0% 100%;     /* elevated surfaces */
+  --content: 224 35% 9%;           /* primary text */
+  --content-muted: 220 15% 38%;    /* secondary text */
+  --content-subtle: 220 12% 50%;   /* tertiary text */
+  --line: 220 20% 90%;             /* borders */
+  --glass-bg: 0 0% 100% / 0.7;
+  --glass-border: 0 0% 100% / 0.6;
+  --shadow-color: 224 35% 9%;
+  --skel-from: 220 20% 95%;
+  --skel-to: 220 20% 90%;
+  --hero-overlay: 0;               /* light mode = no extra darkening */
+}
+ 
+.dark {
+  --surface: 224 30% 12%;
+  --surface-subtle: 224 35% 7%;
+  --surface-raised: 222 28% 16%;
+  --content: 210 30% 96%;
+  --content-muted: 220 14% 72%;
+  --content-subtle: 220 10% 60%;
+  --line: 222 20% 22%;
+  --glass-bg: 224 30% 12% / 0.65;
+  --glass-border: 220 20% 30% / 0.5;
+  --shadow-color: 0 0% 0%;
+  --skel-from: 222 20% 18%;
+  --skel-to: 222 20% 24%;
+  --hero-overlay: 1;
+  color-scheme: dark;
+}
+ 
+html, body { height: 100%; }
+body {
+  @apply font-sans antialiased;
+  color: hsl(var(--content));
+  background-color: hsl(var(--surface-subtle));
+  font-feature-settings: "ss01", "cv11";
+  background-image:
+    radial-gradient(at 0% 0%, hsl(224 76% 56% / 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsl(272 80% 56% / 0.07) 0px, transparent 50%);
+  background-attachment: fixed;
+  transition: background-color .25s ease, color .25s ease;
+}
+.dark body {
+  background-image:
+    radial-gradient(at 0% 0%, hsl(224 76% 56% / 0.18) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, hsl(272 80% 56% / 0.14) 0px, transparent 50%);
+}
+ 
+::selection { @apply bg-brand-200 text-brand-900; }
+.dark ::selection { background: hsl(224 76% 56% / 0.45); color: hsl(210 40% 98%); }
+ 
+/* Typography */
+.font-display { @apply font-serif tracking-tight; font-feature-settings: "ss01"; }
+.h-serif { @apply font-display; }
+ 
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 font-medium rounded-xl
+         transition-all duration-200 select-none
+         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2
+         disabled:opacity-50 disabled:cursor-not-allowed;
+  --tw-ring-offset-color: hsl(var(--surface-subtle));
+}
+.btn-primary {
+  @apply btn text-white px-5 py-2.5 shadow-card
+         bg-gradient-to-br from-brand-500 to-brand-700
+         hover:shadow-cardHover hover:-translate-y-0.5
+         active:translate-y-0 active:shadow-card;
+}
+.btn-secondary {
+  @apply btn px-5 py-2.5 shadow-soft border;
+  background-color: hsl(var(--surface));
+  color: hsl(var(--content));
+  border-color: hsl(var(--line));
+}
+.btn-secondary:hover {
+  background-color: hsl(var(--surface-raised));
+  border-color: hsl(var(--content-subtle) / .4);
+}
+.btn-ghost {
+  @apply btn px-4 py-2;
+  color: hsl(var(--content-muted));
+}
+.btn-ghost:hover {
+  background-color: hsl(var(--content) / .06);
+  color: hsl(var(--content));
+}
+.btn-sm { @apply px-3 py-1.5 text-sm rounded-lg; }
+.btn-lg { @apply px-6 py-3 text-base rounded-xl; }
+ 
+/* Inputs */
+.input {
+  @apply w-full px-4 py-2.5 rounded-xl border shadow-soft transition-all duration-200
+         focus:outline-none focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15;
+  background-color: hsl(var(--surface));
+  border-color: hsl(var(--line));
+  color: hsl(var(--content));
+}
+.input::placeholder { color: hsl(var(--content-subtle) / .8); }
+.input:hover { border-color: hsl(var(--content-subtle) / .5); }
+textarea.input { @apply leading-relaxed; }
+.label {
+  @apply block text-sm font-semibold mb-2;
+  color: hsl(var(--content-muted));
+}
+ 
+/* Surfaces */
+.card {
+  @apply rounded-2xl border shadow-card p-6;
+  background-color: hsl(var(--surface));
+  border-color: hsl(var(--line));
+  color: hsl(var(--content));
+}
+.card-interactive {
+  @apply card transition-all duration-200 hover:shadow-cardHover hover:-translate-y-1;
+}
+.card-interactive:hover { border-color: hsl(224 76% 56% / .45); }
+.glass {
+  background-color: hsl(var(--glass-bg));
+  border: 1px solid hsl(var(--glass-border));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+ 
+/* Badges */
+.badge {
+  @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+.badge-brand { @apply badge bg-brand-50 text-brand-700 ring-1 ring-inset ring-brand-200/60; }
+.dark .badge-brand { @apply bg-brand-500/15 text-brand-200 ring-brand-400/30; }
+.badge-soft {
+  @apply badge;
+  background-color: hsl(var(--content) / .08);
+  color: hsl(var(--content-muted));
+}
+ 
+/* Section title */
+.eyebrow { @apply text-xs font-bold uppercase tracking-[0.14em] text-brand-600; }
+.dark .eyebrow { @apply text-brand-300; }
+ 
+/* Animations utility */
+.animate-stagger > * { opacity: 0; animation: fade-in-up 0.5s ease-out forwards; }
+.animate-stagger > *:nth-child(1) { animation-delay: 0.05s; }
+.animate-stagger > *:nth-child(2) { animation-delay: 0.1s; }
+.animate-stagger > *:nth-child(3) { animation-delay: 0.15s; }
+.animate-stagger > *:nth-child(4) { animation-delay: 0.2s; }
+.animate-stagger > *:nth-child(5) { animation-delay: 0.25s; }
+.animate-stagger > *:nth-child(6) { animation-delay: 0.3s; }
+.animate-stagger > *:nth-child(n+7) { animation-delay: 0.35s; }
+ 
+/* Skeleton */
+.skeleton {
+  background: linear-gradient(90deg,
+    hsl(var(--skel-from)) 0%,
+    hsl(var(--skel-to)) 50%,
+    hsl(var(--skel-from)) 100%);
+  background-size: 200% 100%;
+  @apply animate-shimmer rounded-lg;
+}
+ 
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--content) / .2);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background-color: hsl(var(--content) / .35); }
+ 
+/* =====================================================================
+   Dark-mode mappings for existing utility classes used across pages.
+   These let pages keep their original Tailwind classes while still
+   looking great in dark mode — no per-page edits required.
+   ===================================================================== */
+.dark .bg-white { background-color: hsl(var(--surface)) !important; }
+.dark .bg-white\/50 { background-color: hsl(var(--surface) / 0.5) !important; }
+.dark .bg-white\/70 { background-color: hsl(var(--surface) / 0.7) !important; }
+ 
+.dark .text-ink-900 { color: hsl(var(--content)) !important; }
+.dark .text-ink-800 { color: hsl(var(--content) / 0.95) !important; }
+.dark .text-ink-700 { color: hsl(var(--content) / 0.88) !important; }
+.dark .text-ink-600 { color: hsl(var(--content-muted)) !important; }
+.dark .text-ink-500 { color: hsl(var(--content-subtle)) !important; }
+.dark .text-ink-400 { color: hsl(var(--content-subtle) / 0.75) !important; }
+ 
+.dark .border-ink-100 { border-color: hsl(var(--line)) !important; }
+.dark .border-ink-100\/80 { border-color: hsl(var(--line) / 0.8) !important; }
+.dark .border-ink-200 { border-color: hsl(var(--line)) !important; }
+.dark .border-ink-300 { border-color: hsl(var(--line) / 0.7) !important; }
+ 
+.dark .bg-ink-100 { background-color: hsl(var(--content) / 0.08) !important; }
+.dark .bg-ink-900 { background-color: hsl(var(--surface-raised)) !important; }
+.dark .hover\:bg-ink-100:hover { background-color: hsl(var(--content) / 0.08) !important; }
+ 
+.dark .bg-brand-50 { background-color: hsl(224 76% 56% / 0.15) !important; }
+.dark .text-brand-700 { color: hsl(220 90% 80%) !important; }
+.dark .text-brand-600 { color: hsl(220 90% 78%) !important; }
+.dark .border-brand-500 { border-color: hsl(224 76% 60%) !important; }
+ 
+/* Status / alert tints — readable on dark surfaces */
+.dark .bg-rose-50 { background-color: hsl(0 70% 55% / 0.15) !important; }
+.dark .border-rose-200 { border-color: hsl(0 70% 55% / 0.35) !important; }
+.dark .text-rose-700 { color: hsl(0 90% 82%) !important; }
+.dark .bg-emerald-50 { background-color: hsl(150 70% 45% / 0.15) !important; }
+.dark .text-emerald-700 { color: hsl(150 70% 70%) !important; }
+.dark .ring-emerald-200\/60 { --tw-ring-color: hsl(150 70% 45% / 0.4) !important; }
+.dark .bg-amber-50 { background-color: hsl(38 90% 55% / 0.15) !important; }
+.dark .text-amber-700 { color: hsl(38 90% 70%) !important; }
+.dark .ring-amber-200\/60 { --tw-ring-color: hsl(38 90% 55% / 0.4) !important; }
+.dark .ring-rose-200\/60 { --tw-ring-color: hsl(0 70% 55% / 0.4) !important; }
+ 
+/* Soft brand backgrounds used in empty states */
+.dark .from-white { --tw-gradient-from: hsl(var(--surface)) var(--tw-gradient-from-position) !important; --tw-gradient-to: hsl(var(--surface) / 0) var(--tw-gradient-to-position) !important; --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important; }
+.dark .to-brand-50\/40 { --tw-gradient-to: hsl(224 76% 56% / 0.12) var(--tw-gradient-to-position) !important; }
+ 
+/* Hero gradient — stays vivid; ensure inner subtle ring matches dark */
+.dark .border-white\/25 { border-color: hsl(0 0% 100% / 0.18) !important; }
+/* =====================================================================
+   THINKING GUIDE — readable text in light + dark mode
+   ===================================================================== */
+
+/* Main Thinking Guide container */
+.thinking-guide,
+.thinking-guide * {
+  color: hsl(var(--content));
+}
+
+/* Headings */
+.thinking-guide h1,
+.thinking-guide h2,
+.thinking-guide h3,
+.thinking-guide h4,
+.thinking-guide strong,
+.thinking-guide b {
+  color: hsl(var(--content)) !important;
+}
+
+/* Supporting / description text */
+.thinking-guide p,
+.thinking-guide span,
+.thinking-guide li {
+  color: hsl(var(--content-muted));
+}
+
+/* Muted helper text */
+.thinking-guide .text-ink-400,
+.thinking-guide .text-ink-500,
+.thinking-guide .text-ink-600 {
+  color: hsl(var(--content-muted)) !important;
+}
+
+/* Dark mode */
+.dark .thinking-guide,
+.dark .thinking-guide * {
+  color: hsl(var(--content));
+}
+
+.dark .thinking-guide p,
+.dark .thinking-guide span,
+.dark .thinking-guide li {
+  color: hsl(var(--content-muted));
+}
+
+/* Prevent old Tailwind text-white classes from making guide text invisible */
+.dark .thinking-guide .text-white {
+  color: hsl(var(--content)) !important;
+}
+
+/* Guide cards */
+.thinking-guide .card,
+.dark .thinking-guide .card {
+  background-color: hsl(var(--surface));
+  border-color: hsl(var(--line));
+}
+
+/* Textareas / inputs inside Thinking Guide */
+.thinking-guide textarea,
+.thinking-guide input {
+  background-color: hsl(var(--surface));
+  color: hsl(var(--content));
+  border-color: hsl(var(--line));
+}
+
+.thinking-guide textarea::placeholder,
+.thinking-guide input::placeholder {
+  color: hsl(var(--content-subtle));
+}
+
+/* Labels */
+.thinking-guide label {
+  color: hsl(var(--content-muted)) !important;
+}
+
+/* Number badges */
+.thinking-guide .bg-brand-50 {
+  background-color: hsl(224 76% 56% / 0.12);
+}
+
+.thinking-guide .text-brand-700 {
+  color: hsl(224 76% 56%);
+}
+
+.dark .thinking-guide .text-brand-700 {
+  color: hsl(220 90% 80%) !important;
+}
+
+/* Links */
+.thinking-guide a {
+  color: hsl(224 76% 56%);
+}
+
+.dark .thinking-guide a {
+  color: hsl(220 90% 80%);
+}
+/* =====================================================================
+   COMMENTS — readable text in light + dark mode
+   ===================================================================== */
+
+.comments-section,
+.comments-section * {
+  color: hsl(var(--content));
+}
+
+/* Comments heading */
+.comments-section h2,
+.comments-section h3,
+.comments-section h4,
+.comments-section strong,
+.comments-section b {
+  color: hsl(var(--content)) !important;
+}
+
+/* Comment body */
+.comments-section p {
+  color: hsl(var(--content-muted));
+}
+
+/* Username / author */
+.comments-section .comment-author,
+.comments-section .font-semibold,
+.comments-section .font-bold {
+  color: hsl(var(--content)) !important;
+}
+
+/* Date / timestamp / secondary information */
+.comments-section .text-ink-400,
+.comments-section .text-ink-500,
+.comments-section .text-ink-600 {
+  color: hsl(var(--content-muted)) !important;
+}
+
+/* Comment cards */
+.comments-section .card {
+  background-color: hsl(var(--surface));
+  border-color: hsl(var(--line));
+  color: hsl(var(--content));
+}
+
+/* Comment input */
+.comments-section textarea,
+.comments-section input {
+  background-color: hsl(var(--surface));
+  color: hsl(var(--content));
+  border-color: hsl(var(--line));
+}
+
+.comments-section textarea::placeholder,
+.comments-section input::placeholder {
+  color: hsl(var(--content-subtle)) !important;
+}
+
+/* Prevent text-white from making comments invisible */
+.comments-section .text-white {
+  color: hsl(var(--content)) !important;
+}
+
+/* Comment links */
+.comments-section a {
+  color: hsl(224 76% 56%);
+}
+
+.dark .comments-section a {
+  color: hsl(220 90% 80%);
+}
+
+/* Dark mode comment text */
+.dark .comments-section,
+.dark .comments-section * {
+  color: hsl(var(--content));
+}
+
+.dark .comments-section p {
+  color: hsl(var(--content-muted));
+}
+
+.dark .comments-section .text-ink-400,
+.dark .comments-section .text-ink-500,
+.dark .comments-section .text-ink-600 {
+  color: hsl(var(--content-muted)) !important;
+}
+
+/* Dark mode comment cards */
+.dark .comments-section .card {
+  background-color: hsl(var(--surface));
+  border-color: hsl(var(--line));
+}
+
+/* Dark mode inputs */
+.dark .comments-section textarea,
+.dark .comments-section input {
+  background-color: hsl(var(--surface));
+  color: hsl(var(--content));
+  border-color: hsl(var(--line));
+}
+
+.dark .comments-section textarea::placeholder,
+.dark .comments-section input::placeholder {
+  color: hsl(var(--content-subtle)) !important;
+}
